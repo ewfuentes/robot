@@ -6,6 +6,7 @@ PYTHON_VERSION="$2" # e.g. "3.12"
 RESOLUTION_VERSION="$3" # e.g. 3.12.11
 IN_FILE="$4"        # path to requirements_X_Y.in
 OUT_FILE="$5"       # path to requirements_X_Y.txt
+OVERRIDES_FILE="${6:-}" # optional path to overrides_X_Y.txt
 
 # Locate the uv binary from Bazel runfiles.
 RUNFILES="${RUNFILES_DIR:-${BASH_SOURCE[0]}.runfiles}"
@@ -40,6 +41,11 @@ elif [ -f "${OUT_FILE}" ]; then
     CONSTRAINT_ARGS=(-c "${OUT_FILE}")
 fi
 
+OVERRIDE_ARGS=()
+if [ -n "${OVERRIDES_FILE}" ]; then
+    OVERRIDE_ARGS=(--override "${OVERRIDES_FILE}")
+fi
+
 "${UV}" pip compile \
     --python-version "${RESOLUTION_VERSION}" \
     --no-header \
@@ -50,6 +56,7 @@ fi
     --generate-hashes \
     --emit-index-url \
     "${CONSTRAINT_ARGS[@]}" \
+    "${OVERRIDE_ARGS[@]}" \
     "${IN_FILE}" \
     | sed 's|#   -c .*|#   -c constraints.txt|' \
     | { echo "${HEADER}"; cat; } > "${TMPFILE}"

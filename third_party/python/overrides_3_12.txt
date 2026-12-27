@@ -1,0 +1,5 @@
+# Overrides replace the requirement declared by any transitive dependency.
+#
+# hloc depends on lightglue without pinning a commit, which conflicts with the
+# commit in our lockfile as soon as LightGlue's main branch moves.
+lightglue @ git+https://github.com/cvg/LightGlue@eb42fee2d71449efb0aa5c10549752b5d75384d8 ; platform_machine == "x86_64"

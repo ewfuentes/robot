@@ -2081,6 +2081,7 @@ lazy-loader==0.4 \
 lightglue @ git+https://github.com/cvg/LightGlue@eb42fee2d71449efb0aa5c10549752b5d75384d8 ; platform_machine == 'x86_64'
     # via
     #   -c constraints.txt
+    #   --override third_party/python/overrides_3_12.txt
     #   hloc
 lightning==2.6.5 \
     --hash=sha256:16a30310ed69afde3748491feb5d13508908effd70390d2bfc203dc0812a4b4a \

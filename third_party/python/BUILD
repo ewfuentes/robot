@@ -21,6 +21,7 @@ uv_compile_pip_requirements(
     requirements_in = ":requirements_3_12.in",
     requirements_txt = ":requirements_3_12.txt",
     python_version = "3_12",
+    overrides = ":overrides_3_12.txt",
 )
 
 py_binary(
